@@ -149,8 +149,8 @@
   /* Calendar */
   .calendar {
     display: grid;
-    grid-template-columns: repeat(16, 1fr);
-    grid-template-rows: repeat(7, 1fr);
+    grid-template-columns: repeat(16, 20px);
+    grid-template-rows: repeat(7, 20px);
     grid-auto-flow: column;
     gap: 3px;
   }
