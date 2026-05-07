@@ -1,20 +1,22 @@
-<script>
+<script context="module">
 	import { Mail } from 'lucide-svelte';
     import { MapPin } from 'lucide-svelte';
+	import GitHub from './githubTracker.svelte';
 
-    const recentProjects = [
-        {title: 'Title 1', 
-        description: 'description',
+    export const recentProjects = [
+        {title: 'Binty', 
+        description: 'Filipino-first wellness companion',
+		link: 'https://github.com/Badoobi/binty'
         },
-        {title: 'Title 1', 
-        description: 'description',
-        link: null},
-        {title: 'Title 1', 
-        description: 'description',
-        link: null},
-        {title: 'Title 1', 
-        description: 'description',
-        link: null},
+        {title: 'Meowmalize', 
+        description: 'Information management study tool',
+        link: 'meowmalize-production.up.railway.app'},
+        {title: 'ARK PH', 
+        description: 'Game development organization website',
+        link: 'arkph.tech'},
+        {title: 'BSIT 2-1 Valentines wall', 
+        description: 'Valentines post-it wall with Spotify and Supabase integration',
+        link: 'https://2-1-valentines.vercel.app'},
     ];
 </script>
 
@@ -48,7 +50,7 @@
 	<section class="container section-card tech-stack">
         <div class="tech-stack-header">
             <h2>Tech Stack</h2>
-            <button class="view-all">View All</button>
+            <!-- <button class="view-all">View All ></button> -->
         </div>
 		<h4 class="stack-title">Frontend</h4>
 		<ul class="stack-list">
@@ -73,7 +75,10 @@
     <section class="container section-card project-section">
         <div class="projects-header">
             <h2>Recent Projects</h2>
-            <button class="view-all">View All</button>
+			<a
+				href="/projects">
+            <button class="view-all">View All ></button>
+			</a>
         </div>
         
         <div class="project-grid">
@@ -89,6 +94,8 @@
             {/each}
         </div>
     </section>
+
+	<GitHub></GitHub>
 </main>
 
 <style>
@@ -231,7 +238,6 @@
 
     .project-card:hover {
         transform: translateY(-3px);
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
     }
 
     .project-card:active {

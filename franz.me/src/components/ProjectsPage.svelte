@@ -1,32 +1,22 @@
 <script>
-	const projects = [
-		{
-			title: 'Project One',
-			summary: 'A short summary for the first project. Replace this with real details.'
-		},
-		{
-			title: 'Project Two',
-			summary: 'A short summary for the second project. Replace this with real details.'
-		},
-		{
-			title: 'Project Three',
-			summary: 'A short summary for the third project. Replace this with real details.'
-		}
-	];
+	import {recentProjects} from './HomePage.svelte';
+	import { MoveLeft } from 'lucide-svelte';
 </script>
 
 <main class="page">
 	<section class="container projects-header">
-		<p class="projects-eyebrow">Selected Work</p>
-		<h1>Projects</h1>
-		<p>A clean list you can style and expand however you want.</p>
+		<a 
+			href="/">
+		<button class="back-btn"><MoveLeft class="back-icon"/> Back to home screen </button>
+		</a>
+		<h2>All Projects</h2>
 	</section>
 
-	<section class="container projects-grid" aria-label="Project list">
-		{#each projects as project}
+	<section class="container projects-grid">
+		{#each recentProjects as project}
 			<article class="project-card">
 				<h2>{project.title}</h2>
-				<p>{project.summary}</p>
+				<p>{project.description}</p>
 			</article>
 		{/each}
 	</section>
@@ -34,30 +24,22 @@
 
 <style>
 	.projects-header {
-		display: grid;
 		gap: 0.8rem;
 		margin-bottom: 2rem;
 	}
 
-	.projects-eyebrow {
-		font-size: 0.82rem;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-		color: var(--muted);
+	.projects-header h2 {
+		margin-top: 2rem;
 	}
 
-	.projects-header h1 {
-		font-size: clamp(1.8rem, 3vw, 3rem);
-	}
-
-	.projects-header p {
-		color: var(--muted);
+	.back-btn {
+		border: 0px solid transparent;
 	}
 
 	.projects-grid {
 		display: grid;
 		gap: 1rem;
-		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+		grid-template-columns: repeat(2, minmax(14rem, 1fr));
 	}
 
 	.project-card {
@@ -74,7 +56,13 @@
 	}
 
 	.project-card p {
-		color: var(--muted);
+		color: var(--text-secondary);
 		font-size: 0.95rem;
+	}
+
+	.back-btn {
+		align-items: center;
+		display: flex;
+		gap: 0.5rem;
 	}
 </style>

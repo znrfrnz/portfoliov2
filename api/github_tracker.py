@@ -1,5 +1,6 @@
 import os
 import httpx
+import asyncio
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
@@ -20,17 +21,16 @@ async def gh(url):
 @app.get("/commits")
 async def commits():
     repos = await gh(f"/users/{USERNAME}/repos?sort=pushed&per_page=10")
-    result = []
-    for r in repos:
-        for c in await gh(f"/repos/{USERNAME}/{r['name']}/commits?author={USERNAME}&per_page=3"):
-            result.append({
-                "repo": r["name"],
-                "message": c["commit"]["message"].split("\n")[0],
-                "date": c["commit"]["author"]["date"],
-                "url": c["html_url"],
-                "sha": c["sha"][:7],
-            })
-    return sorted(result, key=lambda x: x["date"], reverse=True)[:10]
+    
+    async def get_commits(r):
+        data = await gh(f"/repos/{USERNAME}/{r['name']}/commits?author={USERNAME}&per_page=3")
+        return [{"repo": r["name"], "message": c["commit"]["message"].split("\n")[0],
+                 "date": c["commit"]["author"]["date"], "url": c["html_url"],
+                 "sha": c["sha"][:7]} for c in data if isinstance(c, dict)]
+    
+    results = await asyncio.gather(*[get_commits(r) for r in repos])
+    flat = [c for repo_commits in results for c in repo_commits]
+    return sorted(flat, key=lambda x: x["date"], reverse=True)[:10]
 
 #contribution calendar
 @app.get("/contributions")
